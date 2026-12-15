@@ -1,0 +1,1693 @@
+
+ 
+/* =========================================
+   CONTADURÍA NICOLEY
+   seccion:FORMULARIO
+========================================= */
+ 
+:root {
+    --negro: #080807;
+    --negro-panel: #11100e;
+    --dorado: #d8b477;
+    --dorado-claro: #f0d4a0;
+    --beige: #f4ead8;
+    --blanco: #f7f3ec;
+    --gris: #c7c0b5;
+    --borde: rgba(216, 180, 119, 0.45);
+}
+ 
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+ 
+html {
+    scroll-behavior: smooth;
+}
+ 
+body {
+    background: var(--negro);
+    color: var(--blanco);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+ 
+a {
+    color: inherit;
+    text-decoration: none;
+}
+ 
+button,
+input {
+    font: inherit;
+}
+ 
+button {
+    cursor: pointer;
+}
+ 
+/* ENCABEZADO */
+ 
+.encabezado {
+    min-height: 85px;
+    padding: 15px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--borde);
+    background: var(--negro);
+}
+ 
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+ 
+.logo-simbolo {
+    color: var(--dorado-claro);
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: bold;
+    letter-spacing: -5px;
+    padding-right: 5px;
+}
+ 
+.logo-texto {
+    color: var(--dorado-claro);
+    font-family: Georgia, serif;
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    border-left: 1px solid var(--dorado);
+    padding-left: 12px;
+}
+ 
+.logo-texto strong {
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+ 
+.lema {
+    color: var(--dorado-claro);
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+ 
+/* PORTADA */
+ 
+ 
+.portada {
+    min-height: 680px;
+    padding: 55px 6%;
+ 
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(330px, 420px);
+    align-items: center;
+    gap: 65px;
+ 
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 5, 4, 0.35),
+            rgba(5, 5, 4, 0.20) 55%,
+            rgba(5, 5, 4, 0.50)
+        ),
+        url("/images/backgrounds/login-fondo.png") center / cover no-repeat;
+}
+ 
+ 
+.presentacion {
+    max-width: 650px;
+}
+ 
+.etiqueta {
+    color: var(--dorado-claro);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+ 
+h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(40px, 4.5vw, 65px);
+    font-weight: normal;
+    line-height: 1.12;
+    margin-bottom: 22px;
+}
+ 
+h1 span {
+    color: var(--dorado-claro);
+}
+ 
+.descripcion {
+    max-width: 470px;
+    color: #e0dbd2;
+    margin-bottom: 30px;
+}
+ 
+.caracteristicas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 30px;
+}
+ 
+.caracteristica {
+    max-width: 180px;
+}
+ 
+.icono {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--dorado);
+    border-radius: 50%;
+    color: var(--dorado-claro);
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+ 
+.caracteristica h3 {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+ 
+.caracteristica p {
+    color: var(--gris);
+    font-size: 12px;
+}
+ 
+/* BOTONES */
+ 
+.boton-dorado,
+.boton-contorno {
+    min-height: 46px;
+    padding: 12px 23px;
+    border-radius: 7px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    font-weight: bold;
+    font-size: 13px;
+    transition: 0.25s ease;
+}
+ 
+.boton-dorado {
+    color: #17120a;
+    background: linear-gradient(
+        135deg,
+        var(--dorado-claro),
+        #c59a58
+    );
+    border: 1px solid var(--dorado-claro);
+}
+ 
+.boton-dorado:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(216, 180, 119, 0.3);
+}
+ 
+.learn-more {
+    border-radius: 30px;
+}
+ 
+.boton-contorno {
+    width: 100%;
+    color: var(--blanco);
+    background: transparent;
+    border: 1px solid var(--dorado);
+}
+ 
+.boton-contorno:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(216, 180, 119, 0.15);
+    background: rgba(216, 180, 119, 0.05);
+}
+ 
+/* TARJETA DE ACCESO */
+ 
+.tarjeta-login {
+    width: 100%;
+    padding: 30px;
+    background: rgba(12, 11, 9, 0.97);
+    border: 1px solid var(--dorado);
+    border-radius: 12px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.45);
+}
+ 
+.marca-login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+ 
+.marca-login .logo-texto {
+    font-size: 12px;
+}
+ 
+.pestanas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 4px;
+    border: 1px solid #514633;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+ 
+.pestana {
+    min-height: 40px;
+    color: var(--blanco);
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+    transition: 0.2s;
+}
+ 
+.pestana:hover {
+    color: var(--dorado-claro);
+}
+ 
+.pestana.activa {
+    color: #17120a;
+    font-weight: bold;
+    background: linear-gradient(
+        135deg,
+        var(--dorado-claro),
+        #c9a064
+    );
+}
+ 
+.mensaje-intro {
+    min-height: 48px;
+    text-align: center;
+    color: var(--gris);
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+ 
+/* CAMPOS */
+ 
+.campo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 49px;
+    padding: 0 13px;
+    margin-bottom: 13px;
+    border: 1px solid #4c463c;
+    border-radius: 7px;
+    background: rgba(0, 0, 0, 0.25);
+    transition: 0.2s;
+}
+ 
+.campo:focus-within {
+    border-color: var(--dorado);
+    box-shadow: 0 0 0 3px rgba(216, 180, 119, 0.1);
+}
+ 
+.campo > span {
+    color: var(--dorado-claro);
+}
+ 
+.campo input {
+    min-width: 0;
+    width: 100%;
+    color: var(--blanco);
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 13px;
+}
+ 
+.campo input::placeholder {
+    color: #aaa298;
+}
+ 
+.mostrar-contrasena {
+    color: var(--gris);
+    border: none;
+    background: transparent;
+}
+ 
+/* OPCIONES DEL FORMULARIO
+    FORMULARIO: USUARIO */
+ 
+.opciones-formulario {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 5px 0 22px;
+    color: var(--gris);
+    font-size: 10px;
+}
+ 
+.opciones-formulario label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+ 
+.opciones-formulario input {
+    accent-color: var(--dorado);
+}
+ 
+.opciones-formulario a {
+    text-decoration: underline;
+}
+ 
+.opciones-formulario a:hover {
+    color: var(--dorado-claro);
+}
+ 
+.boton-login {
+    width: 100%;
+}
+ 
+.separador {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+    color: var(--gris);
+}
+ 
+.separador span {
+    flex: 1;
+    height: 1px;
+    background: #4b453a;
+}
+ 
+.separador small {
+    font-size: 11px;
+}
+ 
+.texto-empresa {
+    text-align: center;
+    color: var(--gris);
+    font-size: 10px;
+    margin-top: 20px;
+}
+ 
+.texto-empresa button {
+    color: var(--dorado-claro);
+    background: transparent;
+    border: none;
+    text-decoration: underline;
+    margin-left: 4px;
+}
+ 
+.texto-empresa button:hover {
+    color: white;
+}
+ 
+.mensaje-estado {
+    color: var(--dorado-claro);
+    font-size: 11px;
+    text-align: center;
+    margin-top: 10px;
+}
+ 
+/* ==========================================
+FORMULARIO EMPRESARIAL - 
+========================================== */
+ 
+.panel-empresa {
+width: 100%;
+box-sizing: border-box;
+padding: 16px 0 8px;
+color: #f5f0e7;
+}
+ 
+.encabezado-empresa {
+margin-bottom: 26px;
+}
+ 
+.encabezado-empresa .etiqueta-formulario {
+display: block;
+margin-bottom: 12px;
+color: #e5c477;
+font-size: 12px;
+font-weight: 700;
+letter-spacing: 4px;
+}
+ 
+ 
+ 
+.encabezado-empresa h2 {
+    margin: 0 0 10px;
+    color: #f5f0e7;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    line-height: 1.2;
+}
+ 
+.encabezado-empresa p {
+margin: 0;
+color: #c7c2bb;
+font-size: 13px;
+line-height: 1.6;
+}
+ 
+/* Campos con iconos */
+ 
+.panel-empresa .campo-empresa {
+display: flex;
+align-items: center;
+gap: 12px;
+width: 100%;
+min-height: 44px;
+box-sizing: border-box;
+margin-bottom: 10px;
+padding: 0 12px;
+ 
+border: 1px solid #b99750;
+border-radius: 10px;
+background: rgba(0, 0, 0, 0.18);
+ 
+transition: border-color 0.25s ease,
+background 0.25s ease,
+box-shadow 0.25s ease;
+}
+ 
+.panel-empresa .campo-empresa:focus-within {
+border-color: #f1d69a;
+background: rgba(229, 196, 119, 0.05);
+box-shadow: 0 0 0 3px rgba(229, 196, 119, 0.08);
+}
+ 
+.panel-empresa .icono-campo {
+flex: 0 0 22px;
+color: #e5c477;
+font-size: 18px;
+text-align: center;
+}
+ 
+.panel-empresa .campo-empresa input {
+flex: 1;
+width: 100%;
+min-width: 0;
+padding: 12px 0;
+ 
+border: none;
+outline: none;
+background: transparent;
+ 
+color: #f5f0e7;
+font-family: inherit;
+font-size: 13px;
+}
+ 
+.panel-empresa .campo-empresa input::placeholder {
+color: #aaa6a0;
+opacity: 1;
+}
+ 
+/* Botón principal dorado */
+ 
+.panel-empresa .boton-empresa {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+ 
+width: 100%;
+min-height: 46px;
+margin-top: 15px;
+padding: 10px 14px;
+ 
+border: 1px solid #e5c477;
+border-radius: 10px;
+background: linear-gradient(135deg, #f0d49b, #cba365);
+ 
+color: #17120a;
+font-size: 13px;
+font-weight: 700;
+cursor: pointer;
+ 
+transition: filter 0.25s ease,
+transform 0.25s ease;
+}
+ 
+.panel-empresa .boton-empresa:hover {
+filter: brightness(1.08);
+transform: translateY(-1px);
+}
+ 
+.panel-empresa .boton-empresa span {
+font-size: 22px;
+}
+ 
+/* Separador inferior */
+ 
+.panel-empresa .pie-empresa {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 14px;
+margin-top: 28px;
+}
+ 
+.panel-empresa .pie-empresa p {
+flex-shrink: 0;
+margin: 0;
+color: #aaa6a0;
+font-size: 13px;
+}
+ 
+.panel-empresa .linea-decorativa {
+flex: 1;
+height: 1px;
+background: rgba(216, 180, 119, 0.45);
+}
+ 
+.panel-empresa .nota-empresarial {
+margin: 14px 0 8px;
+color: #aaa6a0;
+font-size: 13px;
+line-height: 1.7;
+text-align: center;
+}
+ 
+.panel-empresa .enlace-volver-usuario {
+display: block;
+margin: 10px auto 0;
+padding: 8px;
+border: none;
+background: transparent;
+color: #e5c477;
+font: inherit;
+font-size: 14px;
+text-decoration: underline;
+text-underline-offset: 4px;
+cursor: pointer;
+}
+ 
+.panel-empresa .enlace-volver-usuario:hover {
+color: #f5dda6;
+}
+ 
+/* Adaptación a pantallas pequeñas */
+ 
+@media (max-width: 480px) {
+.panel-empresa {
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    padding-top: 20px;
+}
+ 
+.encabezado-empresa .etiqueta-formulario {
+letter-spacing: 2px;
+}
+ 
+.panel-empresa .campo-empresa {
+min-height: 54px;
+gap: 11px;
+padding: 0 12px;
+}
+ 
+.panel-empresa .campo-empresa input {
+font-size: 14px;
+}
+ 
+.panel-empresa .boton-empresa {
+font-size: 14px;
+}
+}
+ 
+/* INFORMACIÓN INFERIOR */
+ 
+ 
+.informacion {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 35px 6%;
+    background: #0d0c0a;
+    border-top: 1px solid var(--borde);
+    border-bottom: 1px solid var(--borde);
+}
+ 
+.informacion article {
+    display: flex;
+    gap: 15px;
+    padding: 10px 22px;
+    border-right: 1px solid rgba(216, 180, 119, 0.3);
+}
+ 
+.informacion article:first-child {
+    padding-left: 0;
+}
+ 
+.informacion article:last-child {
+    border-right: none;
+    padding-right: 0;
+}
+ 
+.informacion .icono {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    font-size: 19px;
+}
+ 
+.informacion h2 {
+    color: var(--dorado-claro);
+    font-family: Georgia, serif;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+ 
+.informacion p {
+    color: var(--gris);
+    font-size: 12px;
+}
+ 
+/* PIE DE PÁGINA */
+ 
+.pie-pagina {
+    padding: 25px 6% 15px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    align-items: center;
+    background: #070706;
+}
+ 
+.contacto {
+    justify-self: end;
+    color: var(--gris);
+    font-size: 11px;
+}
+ 
+.copyright {
+    grid-column: 1 / -1;
+    border-top: 1px solid rgba(216, 180, 119, 0.25);
+    padding-top: 14px;
+    color: #8f887d;
+    font-size: 10px;
+}  
+ 
+/* DISEÑO ADAPTABLE */
+ 
+@media (max-width: 900px) {
+    .portada {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+ 
+    .presentacion {
+        max-width: 700px;
+    }
+ 
+    .tarjeta-login {
+        max-width: 460px;
+        justify-self: center;
+    }
+}
+ 
+@media (max-width: 650px) {
+    .encabezado {
+        padding: 15px 20px;
+    }
+ 
+    .lema {
+        display: none;
+    }
+ 
+    .portada {
+        padding: 40px 20px;
+    }
+ 
+    .caracteristicas {
+        gap: 12px;
+    }
+ 
+    .caracteristica h3 {
+        font-size: 14px;
+    }
+ 
+    .caracteristica p {
+        font-size: 11px;
+    }
+ 
+    .tarjeta-login {
+        padding: 24px 18px;
+    }
+ 
+    .informacion {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+ 
+    .informacion article,
+    .informacion article:first-child,
+    .informacion article:last-child {
+        padding: 18px 0;
+        border-right: none;
+        border-bottom: 1px solid var(--borde);
+    }
+ 
+    .informacion article:last-child {
+        border-bottom: none;
+    }
+ 
+    .pie-pagina {
+        grid-template-columns: 1fr;
+        padding: 25px 20px;
+    }
+ 
+    .contacto {
+        justify-self: start;
+    }
+ 
+    .copyright {
+        grid-column: auto;
+    }
+}
+ 
+@media (max-width: 380px) {
+    .caracteristicas {
+        grid-template-columns: 1fr;
+    }
+ 
+    .caracteristica {
+        max-width: none;
+    }
+ 
+    .opciones-formulario {
+        font-size: 9px;
+    }
+}
+ 
+ 
+/* =========================================
+   CONTADURÍA NICOLEY
+   seccion:NOSOTROS
+========================================= */
+ 
+/* =====================================
+   SECCIÓN NOSOTROS
+===================================== */
+ 
+.seccion-nosotros {
+    --dorado: #c9a45c;
+    --dorado-claro: #f0d9a1;
+    --negro: #090907;
+    --beige: #ead8b8;
+    --texto: #f3eee5;
+ 
+    position: relative;
+    width: 100%;
+    padding: 0 6% 36px;
+    box-sizing: border-box;
+    overflow: hidden;
+    color: var(--texto);
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            #21190e 0%,
+            var(--negro) 70%
+        );
+    scroll-margin-top: 80px;
+}
+ 
+/* Portada con imagen */
+ 
+.nosotros-portada {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 285px;
+    padding: 45px 3%;
+    box-sizing: border-box;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 5, 4, 0.98) 0%,
+            rgba(5, 5, 4, 0.88) 38%,
+            rgba(5, 5, 4, 0.30) 100%
+        ),
+        url("/images/backgrounds/login-fondo2.png") center 48% / cover no-repeat;
+    border-bottom: 1px solid rgba(201, 164, 92, 0.35);
+}
+ 
+.nosotros-contenido {
+    position: relative;
+    z-index: 1;
+    width: 53%;
+    max-width: 520px;
+}
+ 
+.etiqueta-seccion {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--dorado-claro);
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+ 
+.nosotros-contenido h2 {
+    margin: 0 0 18px;
+    color: var(--dorado-claro);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 500;
+    line-height: 1.15;
+}
+ 
+.nosotros-contenido p {
+    margin: 0;
+    max-width: 490px;
+    color: #e0ddd6;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+}
+ 
+/* Tarjetas */
+ 
+.nosotros-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 26px 0 18px;
+}
+ 
+.tarjeta-nosotros {
+    min-width: 0;
+    padding: 22px 24px;
+    box-sizing: border-box;
+    background:
+        linear-gradient(145deg, #12110e, #090908);
+    border: 1px solid rgba(201, 164, 92, 0.34);
+    border-radius: 12px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+    transition:
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+ 
+.tarjeta-nosotros:hover {
+    border-color: var(--dorado);
+    transform: translateY(-3px);
+}
+ 
+.icono-nosotros {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 15px;
+    color: var(--dorado-claro);
+    font-size: 23px;
+    border: 1px solid var(--dorado);
+    border-radius: 50%;
+    box-shadow: inset 0 0 8px rgba(201, 164, 92, 0.12);
+}
+ 
+.tarjeta-nosotros h3 {
+    margin: 0 0 10px;
+    color: var(--dorado-claro);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 500;
+}
+ 
+.tarjeta-nosotros p,
+.tarjeta-nosotros ul {
+    margin: 0;
+    color: #dedbd4;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.7;
+}
+ 
+.tarjeta-nosotros ul {
+    padding-left: 18px;
+}
+ 
+.tarjeta-nosotros li {
+    padding-left: 2px;
+}
+ 
+/* Banner beige */
+ 
+.nosotros-banner {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 28px;
+    padding: 26px 32px;
+    color: #17130d;
+    background: linear-gradient(110deg, #f0e2c9, #dfc49a);
+    border: 1px solid #d2b47a;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+}
+ 
+.banner-titulo {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+}
+ 
+.banner-icono {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    color: var(--dorado-claro);
+    background: #17130d;
+    border-radius: 50%;
+    font-size: 31px;
+}
+ 
+.banner-titulo h3 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(17px, 2vw, 23px);
+    line-height: 1.4;
+}
+ 
+.banner-texto {
+    padding-left: 25px;
+    border-left: 1px solid rgba(40, 30, 15, 0.35);
+}
+ 
+.banner-texto p {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+}
+ 
+/* Adaptación a tablets */
+ 
+@media (max-width: 900px) {
+    .nosotros-tarjetas {
+        gap: 14px;
+    }
+ 
+    .tarjeta-nosotros {
+        padding: 18px 16px;
+    }
+ 
+    .tarjeta-nosotros h3 {
+        font-size: 18px;
+    }
+ 
+    .nosotros-banner {
+        gap: 18px;
+        padding: 22px;
+    }
+}
+ 
+/* Adaptación a celulares */
+ 
+@media (max-width: 650px) {
+    .seccion-nosotros {
+        padding: 0 18px 24px;
+    }
+ 
+    .nosotros-portada {
+        min-height: 330px;
+        padding: 35px 20px;
+        background-position: 60% center;
+    }
+ 
+    .nosotros-contenido {
+        width: 100%;
+        max-width: 440px;
+    }
+ 
+    .nosotros-contenido p {
+        font-size: 13px;
+    }
+ 
+    .nosotros-tarjetas {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-top: 20px;
+    }
+ 
+    .tarjeta-nosotros {
+        padding: 22px;
+    }
+ 
+    .nosotros-banner {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 23px 20px;
+    }
+ 
+    .banner-texto {
+        padding: 16px 0 0;
+        border-left: none;
+        border-top: 1px solid rgba(40, 30, 15, 0.35);
+    }
+}
+ 
+ 
+ 
+/* ==========================================
+   CÓMO FUNCIONA - CONTADURÍA NICOLEY
+   seccion:COMO FUNCIONA
+========================================== */
+ 
+.seccion-como-funciona {
+    --cf-oro: #d1ad68;
+    --cf-oro-claro: #f2d9a0;
+    --cf-negro: #090907;
+    --cf-beige: #ead5b0;
+    --cf-texto: #e8e3da;
+ 
+    width: 100%;
+    padding: 0 5.75% 30px;
+    box-sizing: border-box;
+    color: var(--cf-texto);
+    background:
+        radial-gradient(ellipse at top, #21180d, var(--cf-negro) 70%);
+    scroll-margin-top: 80px;
+}
+ 
+/* Portada con imagen */
+ 
+.funciona-portada {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 290px;
+    padding: 38px 3%;
+    box-sizing: border-box;
+    overflow: hidden;
+ 
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 5, 4, 0.94) 0%,
+            rgba(5, 5, 4, 0.83) 32%,
+            rgba(5, 5, 4, 0.30) 66%,
+            rgba(5, 5, 4, 0.08) 100%
+        ),
+        url("/images/backgrounds/login-fondo3.png") center 52% / cover no-repeat;
+ 
+    border-top: 1px solid rgba(209, 173, 104, 0.38);
+    border-bottom: 1px solid rgba(209, 173, 104, 0.38);
+}
+ 
+.funciona-contenido {
+    position: relative;
+    z-index: 1;
+    width: 48%;
+    max-width: 510px;
+}
+ 
+.funciona-etiqueta {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--cf-oro-claro);
+    font: 700 12px/1.5 Arial, sans-serif;
+    letter-spacing: 2px;
+}
+ 
+.funciona-contenido h2 {
+    margin: 0 0 16px;
+    color: #f4eee4;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(30px, 3.5vw, 43px);
+    font-weight: 500;
+    line-height: 1.14;
+}
+ 
+.funciona-contenido h2 span {
+    display: block;
+    color: var(--cf-oro-claro);
+}
+ 
+.funciona-contenido p {
+    max-width: 470px;
+    margin: 0;
+    color: #e1ddd6;
+    font: 14px/1.8 Arial, sans-serif;
+}
+ 
+/* Cuatro tarjetas */
+ 
+.funciona-pasos {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin-top: 0;
+    border: 1px solid rgba(209, 173, 104, 0.28);
+    border-radius: 11px;
+    overflow: hidden;
+    background: rgba(8, 8, 7, 0.82);
+}
+ 
+.paso-card {
+    min-width: 0;
+    padding: 22px 21px 24px;
+    box-sizing: border-box;
+    border-right: 1px solid rgba(209, 173, 104, 0.30);
+    transition: background 0.25s ease;
+}
+ 
+.paso-card:last-child {
+    border-right: none;
+}
+ 
+.paso-card:hover {
+    background: rgba(209, 173, 104, 0.07);
+}
+ 
+.paso-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    margin-bottom: 12px;
+    color: var(--cf-oro-claro);
+    font-size: 23px;
+    border: 1px solid var(--cf-oro);
+    border-radius: 50%;
+}
+ 
+.paso-numero {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--cf-oro-claro);
+    font: 32px/1.2 Georgia, "Times New Roman", serif;
+}
+ 
+.paso-card h3 {
+    margin: 0 0 9px;
+    color: #f0e6d4;
+    font: 500 17px/1.4 Georgia, "Times New Roman", serif;
+}
+ 
+.paso-card p {
+    margin: 0;
+    color: #d8d3ca;
+    font: 12px/1.7 Arial, sans-serif;
+}
+ 
+/* Banner inferior */
+ 
+.funciona-banner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 16px;
+    padding: 22px 24px;
+    box-sizing: border-box;
+    color: #17130d;
+    background: linear-gradient(105deg, #f0dfc0, #dfc095);
+    border: 1px solid #d2b47a;
+    border-radius: 11px;
+}
+ 
+.funciona-banner-icono {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    color: var(--cf-oro-claro);
+    background: #17130d;
+    border: 1px solid rgba(209, 173, 104, 0.7);
+    border-radius: 50%;
+    font-size: 25px;
+}
+ 
+.funciona-banner-texto {
+    flex: 1;
+    min-width: 0;
+}
+ 
+.funciona-banner-texto h3 {
+    margin: 0 0 5px;
+    color: #20180e;
+    font: 700 16px/1.4 Georgia, "Times New Roman", serif;
+}
+ 
+.funciona-banner-texto p {
+    max-width: 650px;
+    margin: 0;
+    color: #342a1c;
+    font: 12px/1.7 Arial, sans-serif;
+}
+ 
+.funciona-boton {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 13px 20px;
+    color: #241a0d;
+    text-decoration: none;
+    font: 700 12px/1.3 Arial, sans-serif;
+    background: rgba(255, 248, 234, 0.25);
+    border: 1px solid #a98043;
+    border-radius: 30px;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+ 
+.funciona-boton:hover {
+    color: #fff5e2;
+    background: #20180e;
+    transform: translateY(-2px);
+}
+ 
+/* Tablets */
+ 
+@media (max-width: 900px) {
+    .funciona-contenido {
+        width: 58%;
+    }
+ 
+    .paso-card {
+        padding: 18px 14px 20px;
+    }
+ 
+    .paso-card h3 {
+        font-size: 15px;
+    }
+ 
+    .funciona-banner {
+        gap: 14px;
+        padding: 18px;
+    }
+ 
+    .funciona-boton {
+        gap: 8px;
+        padding: 12px 14px;
+    }
+}
+ 
+/* Celulares */
+ 
+@media (max-width: 650px) {
+    .seccion-como-funciona {
+        padding: 0 16px 22px;
+    }
+ 
+    .funciona-portada {
+        min-height: 340px;
+        padding: 30px 20px;
+        background-position: center, 63% center;
+    }
+ 
+    .funciona-contenido {
+        width: 100%;
+        max-width: 390px;
+    }
+ 
+    .funciona-contenido h2 {
+        font-size: clamp(29px, 8vw, 37px);
+    }
+ 
+    .funciona-contenido p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+ 
+    .funciona-pasos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+ 
+    .paso-card {
+        padding: 18px 15px;
+        border-right: 1px solid rgba(209, 173, 104, 0.30);
+        border-bottom: 1px solid rgba(209, 173, 104, 0.30);
+    }
+ 
+    .paso-card:nth-child(2n) {
+        border-right: none;
+    }
+ 
+    .paso-card:nth-last-child(-n + 2) {
+        border-bottom: none;
+    }
+ 
+    .paso-card h3 {
+        font-size: 16px;
+    }
+ 
+    .funciona-banner {
+        flex-wrap: wrap;
+        padding: 19px;
+    }
+ 
+    .funciona-banner-texto {
+        flex-basis: calc(100% - 70px);
+    }
+ 
+    .funciona-boton {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+ 
+ 
+ 
+/* ==========================================
+   SECCIÓN: INFORMACIÓN
+   CONTADURÍA NICOLEY
+========================================== */
+ 
+.seccion-informacion {
+    --info-oro: #cba45e;
+    --info-oro-claro: #f0d9a1;
+    --info-negro: #090908;
+    --info-beige: #ead6b4;
+    --info-texto: #e4dfd6;
+ 
+    width: 100%;
+    padding: 32px 5.5% 24px;
+    box-sizing: border-box;
+    color: var(--info-texto);
+    background:
+        radial-gradient(ellipse at top, #1a150d 0%, var(--info-negro) 72%);
+    border-top: 1px solid rgba(203, 164, 94, 0.35);
+    scroll-margin-top: 80px;
+}
+ 
+/* Presentación superior */
+ 
+.informacion-superior {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 36px;
+}
+ 
+.informacion-intro {
+    min-width: 0;
+    padding: 10px 0;
+}
+ 
+.informacion-etiqueta {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--info-oro-claro);
+    font: 700 12px/1.5 Arial, sans-serif;
+    letter-spacing: 2px;
+}
+ 
+.informacion-intro h2 {
+    margin: 0 0 20px;
+    color: #f3ede3;
+    font: 500 clamp(30px, 3.3vw, 43px)/1.15
+        Georgia, "Times New Roman", serif;
+}
+ 
+.informacion-intro h2 span {
+    display: block;
+    color: var(--info-oro-claro);
+}
+ 
+.informacion-intro > p {
+    max-width: 560px;
+    margin: 0;
+    color: #d8d3ca;
+    font: 13px/1.85 Arial, sans-serif;
+}
+ 
+/* Problemática y solución */
+ 
+.informacion-destacados {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+}
+ 
+.informacion-card-principal {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 18px;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #100f0c, #090908);
+    border: 1px solid rgba(203, 164, 94, 0.38);
+    border-radius: 11px;
+    transition: border-color 0.25s ease;
+}
+ 
+.informacion-card-principal:hover,
+.beneficio-card:hover {
+    border-color: var(--info-oro);
+}
+ 
+.informacion-icono {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    color: var(--info-oro-claro);
+    font-size: 22px;
+    border: 1px solid var(--info-oro);
+    border-radius: 50%;
+}
+ 
+.informacion-card-principal h3,
+.beneficio-card h3 {
+    margin: 0 0 8px;
+    color: #f0dfc0;
+    font: 500 18px/1.35 Georgia, "Times New Roman", serif;
+}
+ 
+.informacion-card-principal p,
+.beneficio-card p {
+    margin: 0;
+    color: #d8d3ca;
+    font: 12px/1.7 Arial, sans-serif;
+}
+ 
+/* Tres tarjetas de beneficios */
+ 
+.informacion-beneficios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 18px;
+}
+ 
+.beneficio-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+    padding: 18px;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #100f0c, #090908);
+    border: 1px solid rgba(203, 164, 94, 0.30);
+    border-radius: 10px;
+    transition: border-color 0.25s ease;
+}
+ 
+.beneficio-card .informacion-icono {
+    width: 38px;
+    height: 38px;
+}
+ 
+.beneficio-card h3 {
+    font-size: 15px;
+}
+ 
+.beneficio-card p {
+    font-size: 11px;
+    line-height: 1.7;
+}
+ 
+/* Banner de contacto */
+ 
+.informacion-contacto {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(240px, 0.85fr);
+    align-items: center;
+    gap: 20px;
+    margin-top: 18px;
+    padding: 22px 24px;
+    box-sizing: border-box;
+    color: #21190f;
+    background: linear-gradient(110deg, #f0dfc1, #e2c69c);
+    border: 1px solid #d0b17a;
+    border-radius: 11px;
+}
+ 
+.contacto-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    color: var(--info-oro-claro);
+    background: #1b160f;
+    border: 1px solid #bd914e;
+    border-radius: 13px;
+    font-size: 29px;
+}
+ 
+.contacto-mensaje h3 {
+    margin: 0 0 8px;
+    color: #21190f;
+    font: 700 19px/1.35 Georgia, "Times New Roman", serif;
+}
+ 
+.contacto-mensaje p {
+    margin: 0;
+    color: #392d1e;
+    font: 12px/1.7 Arial, sans-serif;
+}
+ 
+.contacto-datos {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+}
+ 
+.contacto-dato {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    color: #2c2419;
+    font: 11px/1.5 Arial, sans-serif;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+ 
+.contacto-dato > span:first-child {
+    flex-shrink: 0;
+    width: 16px;
+    font-size: 14px;
+    text-align: center;
+}
+ 
+a.contacto-dato:hover {
+    color: #79511c;
+    text-decoration: underline;
+}
+ 
+/* Tablets */
+ 
+@media (max-width: 900px) {
+    .seccion-informacion {
+        padding-right: 4%;
+        padding-left: 4%;
+    }
+ 
+    .informacion-superior {
+        gap: 22px;
+    }
+ 
+    .informacion-card-principal {
+        gap: 12px;
+        padding: 15px;
+    }
+ 
+    .informacion-card-principal h3 {
+        font-size: 16px;
+    }
+ 
+    .informacion-beneficios {
+        gap: 12px;
+    }
+ 
+    .beneficio-card {
+        flex-direction: column;
+        padding: 15px;
+    }
+ 
+    .informacion-contacto {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+ 
+    .contacto-datos {
+        grid-column: 2;
+    }
+}
+ 
+/* Celulares */
+ 
+@media (max-width: 650px) {
+    .seccion-informacion {
+        padding: 25px 16px 20px;
+    }
+ 
+    .informacion-superior {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+ 
+    .informacion-intro h2 {
+        font-size: 32px;
+    }
+ 
+    .informacion-intro > p {
+        font-size: 13px;
+    }
+ 
+    .informacion-beneficios {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+ 
+    .beneficio-card {
+        flex-direction: row;
+        padding: 17px;
+    }
+ 
+    .beneficio-card h3 {
+        font-size: 16px;
+    }
+ 
+    .beneficio-card p {
+        font-size: 12px;
+    }
+ 
+    .informacion-contacto {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 15px;
+        padding: 19px;
+    }
+ 
+    .contacto-icono {
+        width: 45px;
+        height: 45px;
+        font-size: 24px;
+    }
+ 
+    .contacto-mensaje h3 {
+        font-size: 17px;
+    }
+ 
+    .contacto-datos {
+        grid-column: 1 / -1;
+        padding-top: 12px;
+        border-top: 1px solid rgba(50, 36, 17, 0.25);
+    }
+}
