@@ -1,5 +1,5 @@
 import Link from "next/link";
-import LoginCard from "./LoginCard";
+import LoginCard from "./logincard";
 import "./login.css";
 
 export const metadata = {
