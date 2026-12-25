@@ -1,10 +1,12 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 
 type Tipo = "usuario" | "empresa";
 
 export default function LoginCard() {
+  const router = useRouter();
   const [tipo, setTipo] = useState<Tipo>("usuario");
   const [verClave, setVerClave] = useState(false);
   const [mensaje, setMensaje] = useState("");
@@ -14,7 +16,7 @@ export default function LoginCard() {
     setMensaje("");
   }
 
-  function enviarUsuario(e: FormEvent<HTMLFormElement>) {
+  async function enviarUsuario(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const datos = new FormData(e.currentTarget);
     const correo = String(datos.get("correo") ?? "").trim();
@@ -23,8 +25,29 @@ export default function LoginCard() {
       setMensaje("Completa tu correo electrónico y contraseña.");
       return;
     }
-    // TODO: llamar al backend (POST /auth/login)
-    setMensaje("El sistema de acceso está en desarrollo.");
+
+    setMensaje("Verificando...");
+    try {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: correo, password: clave }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setMensaje(
+          Array.isArray(data.message)
+            ? data.message[0]
+            : (data.message ?? "No se pudo iniciar sesión.")
+        );
+        return;
+      }
+      localStorage.setItem("token", data.accessToken);
+      localStorage.setItem("usuario", JSON.stringify(data.user));
+      router.push("/panel-usuario");
+    } catch {
+      setMensaje("No se pudo conectar con el servidor.");
+    }
   }
 
   function enviarEmpresa(e: FormEvent<HTMLFormElement>) {
